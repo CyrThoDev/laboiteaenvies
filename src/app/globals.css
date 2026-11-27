@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* La Boîte à Envies — chaque idée est une étiquette cadeau en kraft.
+   Rouge baie dominant, kraft en soutien, or en accent ; Fredoka + Nunito. */
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", ui-sans-serif, sans-serif;
+  --color-berry: #b3203a;
+  --color-gold: #e8b931;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbf8f4, #1c1215);
+  --ink: light-dark(#2b1a1f, #f6ece6);
+  --mut: light-dark(#76605f, #bba7a7);
+  --red: #b3203a;
+  --red2: light-dark(#9a1a32, #ec6a80);
+  --kraft: light-dark(#efdfc6, #3b2b24);
+  --kraft2: light-dark(#b98d60, #94714f);
+  --fir: light-dark(#1f5d3f, #2f7d57);
+  --card: light-dark(#fff, #2a1c20);
+  --line: light-dark(#e8dcd2, #45313a);
+}
+
+* { min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-sans); overflow-x: clip; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; text-wrap: balance; }
+
+@layer components {
+  .wrap { max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, 16px); }
+  .btn { font: 800 15px var(--font-sans); min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn:disabled { opacity: .55; cursor: progress; }
+  .btn-pri { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn-sm { min-height: 40px; font-size: 14px; padding: 0 14px; }
+  .btn-lnk { border: 0; background: none; padding: 0 4px; color: var(--red2); text-decoration: underline; font-weight: 800; cursor: pointer; min-height: 44px; }
+  .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.45); }
+  .field { display: grid; gap: 4px; font-weight: 800; font-size: 14px; }
+  .input { font: 16px var(--font-sans); padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); width: 100%; }
+  .select { font: 15px var(--font-sans); min-height: 40px; border-radius: 10px; border: 1.5px solid var(--kraft2); background: var(--card); color: var(--ink); padding: 0 8px; max-width: 100%; }
+  .info { color: var(--mut); font-size: 15px; margin: -6px 0 16px; }
+  .meta { color: var(--mut); font-size: 14px; margin: 4px 0; }
+  .meta b { color: var(--ink); }
+  .empty { padding: 36px 20px; text-align: center; color: var(--mut); background: var(--card); border: 2px dashed var(--line); border-radius: 18px; }
+  .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; }
+
+  /* L'étiquette cadeau */
+  .tag { position: relative; background: var(--kraft); padding: 18px 18px 16px 42px; border-radius: 0 16px 16px 0;
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 calc(100% - 24px), 0 24px); transition: transform .15s; }
+  .tag:hover { transform: translateY(-2px); }
+  .tag-hole { position: absolute; left: 13px; top: 50%; width: 13px; height: 13px; margin-top: -6px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2.5px var(--kraft2); }
+  .pill { display: inline-block; font-size: 13px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: var(--card); white-space: nowrap; }
+  .pill-reserve { background: var(--color-gold); color: #3a2a00; }
+  .pill-achete { background: var(--red); color: #fff; }
+  .pill-offert { background: var(--fir); color: #fff; }
+  .pill-own { color: var(--mut); }
+
+  .day { flex: none; width: 66px; text-align: center; background: var(--red); color: #fff; border-radius: 14px; padding: 7px 0; font-family: var(--font-display); }
+  .day-noel { background: var(--fir); }
+  .day-autre { background: var(--kraft2); }
+
+  dialog.modal { border: 0; border-radius: 22px; padding: 0; background: var(--bg); color: var(--ink); width: min(520px, 94vw); max-height: 92vh; margin: auto; }
+  dialog.modal::backdrop { background: rgba(30, 10, 15, .55); }
+}
+
+:is(button, a, select, input, textarea):focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tag { transition: none; } }
